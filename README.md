@@ -16,7 +16,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/showcase.svg" width="900" alt="CloudGuard-IAM terminal showcase" />
+  <img src="docs/demo.gif" width="840" alt="Demonstração real do CloudGuard-IAM: tabela executiva Rich, Attack Path Trees, Blast Radius e relatório HTML" /><br>
+  <sub>Execução real: <code>cloudguard-iam scan offline</code> → Rich Attack Trees &amp; Blast Radius → relatório HTML no <code>pentest-reporter</code> (<a href="docs/demo.mp4">MP4 720p</a> · <a href="docs/showcase.svg">SVG vetorial</a>)</sub>
 </p>
 
 ---
