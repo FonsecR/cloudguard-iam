@@ -1,0 +1,44 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.0",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "type": "aws_iam_user",
+          "name": "ci_deployer",
+          "values": {
+            "name": "tf-ci-deployer",
+            "arn": "arn:aws:iam::123456789012:user/tf-ci-deployer"
+          }
+        },
+        {
+          "type": "aws_iam_user_policy",
+          "name": "ci_deployer_inline",
+          "values": {
+            "name": "cfn-deploy-policy",
+            "user": "tf-ci-deployer",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":[\"iam:PassRole\",\"cloudformation:CreateStack\"],\"Resource\":\"*\"}]}"
+          }
+        },
+        {
+          "type": "aws_iam_role",
+          "name": "cfn_admin",
+          "values": {
+            "name": "tf-cfn-admin-role",
+            "arn": "arn:aws:iam::123456789012:role/tf-cfn-admin-role",
+            "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"cloudformation.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}"
+          }
+        },
+        {
+          "type": "aws_iam_role_policy_attachment",
+          "name": "cfn_admin_attach",
+          "values": {
+            "role": "tf-cfn-admin-role",
+            "policy_arn": "arn:aws:iam::aws:policy/AdministratorAccess"
+          }
+        }
+      ]
+    }
+  }
+}

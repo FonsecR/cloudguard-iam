@@ -1,0 +1,208 @@
+{
+  "Policies": [
+    {
+      "PolicyName": "AdministratorAccess",
+      "Arn": "arn:aws:iam::123456789012:policy/AdministratorAccess",
+      "DefaultVersionId": "v1",
+      "PolicyVersionList": [
+        {
+          "VersionId": "v1",
+          "IsDefaultVersion": true,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              { "Effect": "Allow", "Action": "*", "Resource": "*" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "PolicyName": "ReadOnlyAudit",
+      "Arn": "arn:aws:iam::123456789012:policy/ReadOnlyAudit",
+      "DefaultVersionId": "v1",
+      "PolicyVersionList": [
+        {
+          "VersionId": "v1",
+          "IsDefaultVersion": true,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              { "Effect": "Allow", "Action": ["ec2:Describe*", "s3:ListAllMyBuckets"], "Resource": "*" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "PolicyName": "DevStrictBoundary",
+      "Arn": "arn:aws:iam::123456789012:policy/DevStrictBoundary",
+      "DefaultVersionId": "v1",
+      "PolicyVersionList": [
+        {
+          "VersionId": "v1",
+          "IsDefaultVersion": true,
+          "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+              { "Effect": "Allow", "Action": ["s3:GetObject", "logs:DescribeLogGroups"], "Resource": "*" }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "GroupDetailList": [],
+  "UserDetailList": [
+    {
+      "UserName": "readonly-auditor",
+      "Arn": "arn:aws:iam::123456789012:user/readonly-auditor",
+      "AttachedManagedPolicies": [
+        { "PolicyName": "ReadOnlyAudit", "PolicyArn": "arn:aws:iam::123456789012:policy/ReadOnlyAudit" }
+      ],
+      "UserPolicyList": [],
+      "GroupList": []
+    },
+    {
+      "UserName": "bounded-dev",
+      "Arn": "arn:aws:iam::123456789012:user/bounded-dev",
+      "PermissionsBoundary": {
+        "PermissionsBoundaryArn": "arn:aws:iam::123456789012:policy/DevStrictBoundary"
+      },
+      "AttachedManagedPolicies": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "OverbroadDev",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              { "Effect": "Allow", "Action": "iam:AttachUserPolicy", "Resource": "*" }
+            ]
+          }
+        }
+      ],
+      "GroupList": []
+    },
+    {
+      "UserName": "dev-lambda-user",
+      "Arn": "arn:aws:iam::123456789012:user/dev-lambda-user",
+      "AttachedManagedPolicies": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "ServerlessDeploy",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              { "Effect": "Allow", "Action": "iam:PassRole", "Resource": "arn:aws:iam::123456789012:role/prod-deploy-role" },
+              { "Effect": "Allow", "Action": ["lambda:CreateFunction", "lambda:InvokeFunction"], "Resource": "*" }
+            ]
+          }
+        }
+      ],
+      "GroupList": []
+    },
+    {
+      "UserName": "ci-policy-bot",
+      "Arn": "arn:aws:iam::123456789012:user/ci-policy-bot",
+      "AttachedManagedPolicies": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "PolicyMaintainer",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              { "Effect": "Allow", "Action": ["iam:CreatePolicyVersion", "iam:SetDefaultPolicyVersion"], "Resource": "*" }
+            ]
+          }
+        }
+      ],
+      "GroupList": []
+    },
+    {
+      "UserName": "support-ops",
+      "Arn": "arn:aws:iam::123456789012:user/support-ops",
+      "AttachedManagedPolicies": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "AssumeStaging",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              { "Effect": "Allow", "Action": "sts:AssumeRole", "Resource": "arn:aws:iam::123456789012:role/staging-ops-role" }
+            ]
+          }
+        }
+      ],
+      "GroupList": []
+    },
+    {
+      "UserName": "iam-helpdesk",
+      "Arn": "arn:aws:iam::123456789012:user/iam-helpdesk",
+      "AttachedManagedPolicies": [],
+      "UserPolicyList": [
+        {
+          "PolicyName": "HelpdeskIAM",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              { "Effect": "Allow", "Action": ["iam:AttachUserPolicy", "iam:UpdateLoginProfile"], "Resource": "*" }
+            ]
+          }
+        }
+      ],
+      "GroupList": []
+    }
+  ],
+  "RoleDetailList": [
+    {
+      "RoleName": "prod-deploy-role",
+      "Arn": "arn:aws:iam::123456789012:role/prod-deploy-role",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          { "Effect": "Allow", "Principal": { "Service": "lambda.amazonaws.com" }, "Action": "sts:AssumeRole" }
+        ]
+      },
+      "AttachedManagedPolicies": [
+        { "PolicyName": "AdministratorAccess", "PolicyArn": "arn:aws:iam::123456789012:policy/AdministratorAccess" }
+      ],
+      "RolePolicyList": []
+    },
+    {
+      "RoleName": "staging-ops-role",
+      "Arn": "arn:aws:iam::123456789012:role/staging-ops-role",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          { "Effect": "Allow", "Principal": { "AWS": "arn:aws:iam::123456789012:user/support-ops" }, "Action": "sts:AssumeRole" }
+        ]
+      },
+      "AttachedManagedPolicies": [],
+      "RolePolicyList": [
+        {
+          "PolicyName": "AssumeProdAdmin",
+          "PolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+              { "Effect": "Allow", "Action": "sts:AssumeRole", "Resource": "arn:aws:iam::123456789012:role/prod-admin-role" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "RoleName": "prod-admin-role",
+      "Arn": "arn:aws:iam::123456789012:role/prod-admin-role",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          { "Effect": "Allow", "Principal": { "AWS": "arn:aws:iam::123456789012:role/staging-ops-role" }, "Action": "sts:AssumeRole" }
+        ]
+      },
+      "AttachedManagedPolicies": [
+        { "PolicyName": "AdministratorAccess", "PolicyArn": "arn:aws:iam::123456789012:policy/AdministratorAccess" }
+      ],
+      "RolePolicyList": []
+    }
+  ]
+}

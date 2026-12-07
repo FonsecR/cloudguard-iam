@@ -1,0 +1,15 @@
+services:
+  localstack:
+    image: localstack/localstack:3.8
+    container_name: cloudguard-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=iam,sts
+      - DEBUG=0
+      - AWS_DEFAULT_REGION=us-east-1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
